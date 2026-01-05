@@ -1,0 +1,28 @@
+{
+  "en": {
+    "app_title": "DailyTrace",
+    "note_hint": "Summarize your day in one line...",
+    "poem_hint": "Write your poem here...",
+    "how_was_your_day": "How was your day?",
+    "one_line_today": "One Line Today",
+    "lock_screen_title": "Enter PIN to Unlock",
+    "setup_pin": "Setup Private PIN",
+    "display_name": "Display Name",
+    "contact": "Contact (Email/Handle)",
+    "bio": "Bio",
+    "bio_hint": "Write about yourself..."
+  },
+  "ta": {
+    "app_title": "டெய்லி ட்ரேஸ்",
+    "note_hint": "உங்கள் நாளை ஒரு வரியில் சுருக்கமாக எழுதுங்கள்...",
+    "poem_hint": "உங்கள் கவிதையை இங்கே எழுதுங்கள்...",
+    "how_was_your_day": "உங்கள் நாள் எப்படி இருந்தது?",
+    "one_line_today": "இன்று ஒரு வரி",
+    "lock_screen_title": "PIN ஐ உள்ளிடவும்",
+    "setup_pin": "தனிப்பட்ட PIN அமைக்கவும்",
+    "display_name": "பெயர்",
+    "contact": "தொடர்பு (மின்னஞ்சல்/ஹேண்டில்)",
+    "bio": "விவரம்",
+    "bio_hint": "உங்களைப் பற்றி எழுதுங்கள்..."
+  }
+}

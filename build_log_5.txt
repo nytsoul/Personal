@@ -1,0 +1,320 @@
+﻿Running Gradle task 'assembleDebug'...                          
+flutter : 
+At line:1 char:1
++ flutter build apk --debug 
+2>&1 | Out-File -Encoding 
+utf8 build_log_5. ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~
+    + CategoryInfo          
+    : NotSpecified: (:Stri  
+  ng) [], RemoteException
+    + FullyQualifiedErrorId 
+    : NativeCommandError
+ 
+FAILURE: Build failed with 
+an exception.
+
+* What went wrong:
+Execution failed for task 
+':app:compileDebugKotlin'.
+> Error while evaluating 
+property 'friendPathsSet$kot
+lin_gradle_plugin_common' 
+of task 
+':app:compileDebugKotlin'.
+   > Could not resolve all 
+files for configuration ':ap
+p:debugCompileClasspath'.
+      > Failed to transform 
+armeabi_v7a_debug-1.0.0-1527
+ae0ec577a4ef50e65f6fefcfc132
+6707d9bf.jar (io.flutter:arm
+eabi_v7a_debug:1.0.0-1527ae0
+ec577a4ef50e65f6fefcfc132670
+7d9bf) to match attributes {
+artifactType=android-classes
+-jar, org.gradle.category=li
+brary, org.gradle.libraryele
+ments=jar, 
+org.gradle.status=release, 
+org.gradle.usage=java-api}.
+         > Could not 
+download armeabi_v7a_debug-1
+.0.0-1527ae0ec577a4ef50e65f6
+fefcfc1326707d9bf.jar (io.fl
+utter:armeabi_v7a_debug:1.0.
+0-1527ae0ec577a4ef50e65f6fef
+cfc1326707d9bf)
+            > Could not get 
+resource 'https://storage.go
+ogleapis.com/download.flutte
+r.io/io/flutter/armeabi_v7a_
+debug/1.0.0-1527ae0ec577a4ef
+50e65f6fefcfc1326707d9bf/arm
+eabi_v7a_debug-1.0.0-1527ae0
+ec577a4ef50e65f6fefcfc132670
+7d9bf.jar'.
+               > Could not 
+GET 'https://storage.googlea
+pis.com/download.flutter.io/
+io/flutter/armeabi_v7a_debug
+/1.0.0-1527ae0ec577a4ef50e65
+f6fefcfc1326707d9bf/armeabi_
+v7a_debug-1.0.0-1527ae0ec577
+a4ef50e65f6fefcfc1326707d9bf
+.jar'.
+                  > No such 
+host is known 
+(storage.googleapis.com)
+      > Failed to transform 
+arm64_v8a_debug-1.0.0-1527ae
+0ec577a4ef50e65f6fefcfc13267
+07d9bf.jar (io.flutter:arm64
+_v8a_debug:1.0.0-1527ae0ec57
+7a4ef50e65f6fefcfc1326707d9b
+f) to match attributes {arti
+factType=android-classes-jar
+, org.gradle.category=librar
+y, org.gradle.libraryelement
+s=jar, 
+org.gradle.status=release, 
+org.gradle.usage=java-api}.
+         > Could not 
+download arm64_v8a_debug-1.0
+.0-1527ae0ec577a4ef50e65f6fe
+fcfc1326707d9bf.jar (io.flut
+ter:arm64_v8a_debug:1.0.0-15
+27ae0ec577a4ef50e65f6fefcfc1
+326707d9bf)
+            > Could not get 
+resource 'https://storage.go
+ogleapis.com/download.flutte
+r.io/io/flutter/arm64_v8a_de
+bug/1.0.0-1527ae0ec577a4ef50
+e65f6fefcfc1326707d9bf/arm64
+_v8a_debug-1.0.0-1527ae0ec57
+7a4ef50e65f6fefcfc1326707d9b
+f.jar'.
+               > Could not 
+GET 'https://storage.googlea
+pis.com/download.flutter.io/
+io/flutter/arm64_v8a_debug/1
+.0.0-1527ae0ec577a4ef50e65f6
+fefcfc1326707d9bf/arm64_v8a_
+debug-1.0.0-1527ae0ec577a4ef
+50e65f6fefcfc1326707d9bf.jar
+'.
+                  > 
+storage.googleapis.com
+      > Failed to transform 
+x86_64_debug-1.0.0-1527ae0ec
+577a4ef50e65f6fefcfc1326707d
+9bf.jar (io.flutter:x86_64_d
+ebug:1.0.0-1527ae0ec577a4ef5
+0e65f6fefcfc1326707d9bf) to 
+match attributes {artifactTy
+pe=android-classes-jar, org.
+gradle.category=library, org
+.gradle.libraryelements=jar,
+ org.gradle.status=release, 
+org.gradle.usage=java-api}.
+         > Could not 
+download x86_64_debug-1.0.0-
+1527ae0ec577a4ef50e65f6fefcf
+c1326707d9bf.jar (io.flutter
+:x86_64_debug:1.0.0-1527ae0e
+c577a4ef50e65f6fefcfc1326707
+d9bf)
+            > Could not get 
+resource 'https://storage.go
+ogleapis.com/download.flutte
+r.io/io/flutter/x86_64_debug
+/1.0.0-1527ae0ec577a4ef50e65
+f6fefcfc1326707d9bf/x86_64_d
+ebug-1.0.0-1527ae0ec577a4ef5
+0e65f6fefcfc1326707d9bf.jar'
+.
+               > Could not 
+GET 'https://storage.googlea
+pis.com/download.flutter.io/
+io/flutter/x86_64_debug/1.0.
+0-1527ae0ec577a4ef50e65f6fef
+cfc1326707d9bf/x86_64_debug-
+1.0.0-1527ae0ec577a4ef50e65f
+6fefcfc1326707d9bf.jar'.
+                  > 
+storage.googleapis.com
+
+* Try:
+> Run with --stacktrace 
+option to get the stack 
+trace.
+> Run with --info or 
+--debug option to get more 
+log output.
+> Run with --scan to get 
+full insights.
+> Get more help at 
+https://help.gradle.org.
+
+BUILD FAILED in 1m 11s
+Running Gradle task 'assembleDebug'...                             71.9s
+[!] Gradle threw an error 
+while downloading artifacts 
+from the network.
+Retrying Gradle Build: #1, wait time: 100ms
+Running Gradle task 'assembleDebug'...                          
+
+FAILURE: Build failed with 
+an exception.
+
+* What went wrong:
+Execution failed for task 
+':app:compileDebugKotlin'.
+> Error while evaluating 
+property 'friendPathsSet$kot
+lin_gradle_plugin_common' 
+of task 
+':app:compileDebugKotlin'.
+   > Could not resolve all 
+files for configuration ':ap
+p:debugCompileClasspath'.
+      > Failed to transform 
+armeabi_v7a_debug-1.0.0-1527
+ae0ec577a4ef50e65f6fefcfc132
+6707d9bf.jar (io.flutter:arm
+eabi_v7a_debug:1.0.0-1527ae0
+ec577a4ef50e65f6fefcfc132670
+7d9bf) to match attributes {
+artifactType=android-classes
+-jar, org.gradle.category=li
+brary, org.gradle.libraryele
+ments=jar, 
+org.gradle.status=release, 
+org.gradle.usage=java-api}.
+         > Could not 
+download armeabi_v7a_debug-1
+.0.0-1527ae0ec577a4ef50e65f6
+fefcfc1326707d9bf.jar (io.fl
+utter:armeabi_v7a_debug:1.0.
+0-1527ae0ec577a4ef50e65f6fef
+cfc1326707d9bf)
+            > Could not get 
+resource 'https://storage.go
+ogleapis.com/download.flutte
+r.io/io/flutter/armeabi_v7a_
+debug/1.0.0-1527ae0ec577a4ef
+50e65f6fefcfc1326707d9bf/arm
+eabi_v7a_debug-1.0.0-1527ae0
+ec577a4ef50e65f6fefcfc132670
+7d9bf.jar'.
+               > Could not 
+GET 'https://storage.googlea
+pis.com/download.flutter.io/
+io/flutter/armeabi_v7a_debug
+/1.0.0-1527ae0ec577a4ef50e65
+f6fefcfc1326707d9bf/armeabi_
+v7a_debug-1.0.0-1527ae0ec577
+a4ef50e65f6fefcfc1326707d9bf
+.jar'.
+                  > 
+storage.googleapis.com
+      > Failed to transform 
+arm64_v8a_debug-1.0.0-1527ae
+0ec577a4ef50e65f6fefcfc13267
+07d9bf.jar (io.flutter:arm64
+_v8a_debug:1.0.0-1527ae0ec57
+7a4ef50e65f6fefcfc1326707d9b
+f) to match attributes {arti
+factType=android-classes-jar
+, org.gradle.category=librar
+y, org.gradle.libraryelement
+s=jar, 
+org.gradle.status=release, 
+org.gradle.usage=java-api}.
+         > Could not 
+download arm64_v8a_debug-1.0
+.0-1527ae0ec577a4ef50e65f6fe
+fcfc1326707d9bf.jar (io.flut
+ter:arm64_v8a_debug:1.0.0-15
+27ae0ec577a4ef50e65f6fefcfc1
+326707d9bf)
+            > Could not get 
+resource 'https://storage.go
+ogleapis.com/download.flutte
+r.io/io/flutter/arm64_v8a_de
+bug/1.0.0-1527ae0ec577a4ef50
+e65f6fefcfc1326707d9bf/arm64
+_v8a_debug-1.0.0-1527ae0ec57
+7a4ef50e65f6fefcfc1326707d9b
+f.jar'.
+               > Could not 
+GET 'https://storage.googlea
+pis.com/download.flutter.io/
+io/flutter/arm64_v8a_debug/1
+.0.0-1527ae0ec577a4ef50e65f6
+fefcfc1326707d9bf/arm64_v8a_
+debug-1.0.0-1527ae0ec577a4ef
+50e65f6fefcfc1326707d9bf.jar
+'.
+                  > 
+storage.googleapis.com
+      > Failed to transform 
+x86_64_debug-1.0.0-1527ae0ec
+577a4ef50e65f6fefcfc1326707d
+9bf.jar (io.flutter:x86_64_d
+ebug:1.0.0-1527ae0ec577a4ef5
+0e65f6fefcfc1326707d9bf) to 
+match attributes {artifactTy
+pe=android-classes-jar, org.
+gradle.category=library, org
+.gradle.libraryelements=jar,
+ org.gradle.status=release, 
+org.gradle.usage=java-api}.
+         > Could not 
+download x86_64_debug-1.0.0-
+1527ae0ec577a4ef50e65f6fefcf
+c1326707d9bf.jar (io.flutter
+:x86_64_debug:1.0.0-1527ae0e
+c577a4ef50e65f6fefcfc1326707
+d9bf)
+            > Could not get 
+resource 'https://storage.go
+ogleapis.com/download.flutte
+r.io/io/flutter/x86_64_debug
+/1.0.0-1527ae0ec577a4ef50e65
+f6fefcfc1326707d9bf/x86_64_d
+ebug-1.0.0-1527ae0ec577a4ef5
+0e65f6fefcfc1326707d9bf.jar'
+.
+               > Could not 
+GET 'https://storage.googlea
+pis.com/download.flutter.io/
+io/flutter/x86_64_debug/1.0.
+0-1527ae0ec577a4ef50e65f6fef
+cfc1326707d9bf/x86_64_debug-
+1.0.0-1527ae0ec577a4ef50e65f
+6fefcfc1326707d9bf.jar'.
+                  > 
+storage.googleapis.com
+
+* Try:
+> Run with --stacktrace 
+option to get the stack 
+trace.
+> Run with --info or 
+--debug option to get more 
+log output.
+> Run with --scan to get 
+full insights.
+> Get more help at 
+https://help.gradle.org.
+
+BUILD FAILED in 4s
+Running Gradle task 'assembleDebug'...                              5.5s
+[!] Gradle threw an error 
+while downloading artifacts 
+from the network.
+Gradle task assembleDebug 
+failed with exit code 1
