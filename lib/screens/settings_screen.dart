@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../theme/app_theme.dart';
+import 'dart:io';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
+import '../services/database_service.dart';
+import '../models/note_model.dart';
+import '../models/habit_model.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -35,6 +41,40 @@ class _SettingsScreenState extends State<SettingsScreen> {
     });
   }
 
+  Future<void> _exportData() async {
+    try {
+      final db = DatabaseService();
+      final notes = await db.getNotes();
+      final logs = await db.getAllHabitLogs();
+
+      // create CSV for notes
+      String noteCsv = "Date,Content,Mood,Energy,CatchUp\n";
+      for (var n in notes) {
+        String cleanContent = n.content.replaceAll((","), " ").replaceAll("\n", " ");
+        noteCsv += "${n.date.toIso8601String()},${cleanContent},${n.mood},${n.energyLevel},${n.isCatchUp}\n";
+      }
+
+      // create CSV for logs
+      String logCsv = "HabitID,Date,Completed\n";
+      for (var l in logs) {
+        logCsv += "${l.habitId},${l.date.toIso8601String()},${l.isCompleted}\n";
+      }
+
+      final dir = await getTemporaryDirectory();
+      final noteFile = File('${dir.path}/dailytrace_notes.csv');
+      final logFile = File('${dir.path}/dailytrace_habits.csv');
+
+      await noteFile.writeAsString(noteCsv);
+      await logFile.writeAsString(logCsv);
+
+      await Share.shareXFiles([XFile(noteFile.path), XFile(logFile.path)], text: 'DailyTrace Export Data');
+    } catch (e) {
+      if (mounted) {
+         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Export failed: $e')));
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -63,6 +103,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   );
                 }).toList(),
+              ),
+            ),
+
+            const SizedBox(height: 32),
+            const Text('Data Management', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 16),
+            GlassContainer(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: ListTile(
+                leading: const Icon(Icons.download_rounded, color: AppTheme.primaryColor),
+                title: const Text('Export Date to CSV', style: TextStyle(fontWeight: FontWeight.bold)),
+                subtitle: const Text('Save your journal and habits.', style: TextStyle(color: Colors.white54, fontSize: 12)),
+                onTap: _exportData,
               ),
             ),
           ],

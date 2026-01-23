@@ -5,6 +5,8 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'settings_screen.dart';
 import 'profile_screen.dart';
+import 'manage_habits_screen.dart';
+import '../models/habit_model.dart';
 import '../providers/app_providers.dart';
 import '../theme/app_theme.dart';
 import '../models/note_model.dart';
@@ -77,7 +79,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _buildHeader(streakAsync),
-                const SizedBox(height: 30),
+                const SizedBox(height: 24),
+                _buildHabitTracker(ref),
+                const SizedBox(height: 24),
                 Expanded(
                   child: todayNoteAsync.when(
                     data: (note) {
@@ -302,6 +306,122 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
         ).animate().slideY(begin: 0.1, duration: 500.ms).fadeIn(),
       ],
+    );
+  }
+
+  Widget _buildHabitTracker(WidgetRef ref) {
+    final habitsAsync = ref.watch(habitsProvider);
+    final logsAsync = ref.watch(todayHabitLogsProvider);
+
+    return habitsAsync.when(
+      data: (habits) {
+        if (habits.isEmpty) {
+          return GlassContainer(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text('Start tracking habits!', style: TextStyle(color: Colors.white70)),
+                TextButton(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const ManageHabitsScreen()),
+                  ).then((_) {
+                    ref.invalidate(habitsProvider);
+                    ref.invalidate(todayHabitLogsProvider);
+                  }),
+                  child: const Text('Add Habits'),
+                )
+              ],
+            ),
+          );
+        }
+
+        return logsAsync.when(
+          data: (logs) {
+            return SizedBox(
+              height: 90,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: habits.length + 1,
+                separatorBuilder: (_, __) => const SizedBox(width: 12),
+                itemBuilder: (context, index) {
+                  if (index == habits.length) {
+                    return Center(
+                      child: IconButton(
+                        onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const ManageHabitsScreen()),
+                        ).then((_) {
+                           ref.invalidate(habitsProvider);
+                           ref.invalidate(todayHabitLogsProvider);
+                        }),
+                        icon: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.1),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(Icons.edit, size: 20, color: Colors.white70),
+                        ),
+                      ),
+                    );
+                  }
+
+                  final habit = habits[index];
+                  final isCompleted = logs.any((l) => l.habitId == habit.id && l.isCompleted);
+
+                  return Column(
+                    children: [
+                      InkWell(
+                        onTap: () async {
+                           final log = HabitLog(
+                             habitId: habit.id!,
+                             date: DateTime.now(),
+                             isCompleted: !isCompleted
+                           );
+                           await ref.read(databaseProvider).logHabit(log);
+                           ref.invalidate(todayHabitLogsProvider);
+                        },
+                        child: AnimatedContainer(
+                          duration: 300.ms,
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: isCompleted ? AppTheme.accentColor : Colors.white.withOpacity(0.1),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: isCompleted ? AppTheme.accentColor : Colors.white.withOpacity(0.2)
+                            )
+                          ),
+                          child: Text(
+                            habit.icon,
+                            style: TextStyle(
+                              fontSize: 24,
+                              color: isCompleted ? Colors.white : Colors.white.withOpacity(0.5)
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        habit.title,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: isCompleted ? Colors.white : Colors.white.withOpacity(0.5)
+                        ),
+                      ),
+                    ],
+                  ).animate(target: isCompleted ? 1 : 0).scale(begin: const Offset(1,1), end: const Offset(1.1, 1.1));
+                },
+              ),
+            );
+          },
+          loading: () => const SizedBox(height: 90, child: Center(child: CircularProgressIndicator())),
+          error: (_, __) => const SizedBox.shrink(),
+        );
+      },
+      loading: () => const SizedBox.shrink(),
+      error: (_, __) => const SizedBox.shrink(),
     );
   }
 

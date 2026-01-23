@@ -7,7 +7,6 @@ import 'screens/main_navigation.dart';
 import 'screens/pin_lock_screen.dart';
 import 'theme/app_theme.dart';
 import 'dart:io';
-// import 'services/notification_service.dart';
 
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -21,7 +20,6 @@ void main() async {
     databaseFactory = databaseFactoryFfi;
   }
 
-  // NotificationService removed
   runApp(
     const ProviderScope(
       child: DailyTraceApp(),

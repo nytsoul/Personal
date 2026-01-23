@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/note_model.dart';
+import '../models/habit_model.dart';
 import '../services/database_service.dart';
 import '../services/habit_service.dart';
 
@@ -29,4 +30,12 @@ final consistencyProvider = FutureProvider<double>((ref) async {
 
 final suggestionProvider = FutureProvider<String>((ref) async {
   return ref.watch(habitServiceProvider).getSmartSuggestion();
+});
+
+final habitsProvider = FutureProvider<List<Habit>>((ref) async {
+  return ref.watch(databaseProvider).getHabits();
+});
+
+final todayHabitLogsProvider = FutureProvider<List<HabitLog>>((ref) async {
+  return ref.watch(databaseProvider).getHabitLogs(DateTime.now());
 });
