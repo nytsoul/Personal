@@ -5,6 +5,7 @@ class Note {
   final String mood;
   final double energyLevel;
   final bool isCatchUp;
+  final List<String> tags;
 
   Note({
     this.id,
@@ -13,6 +14,7 @@ class Note {
     required this.mood,
     required this.energyLevel,
     this.isCatchUp = false,
+    this.tags = const [],
   });
 
   Map<String, dynamic> toMap() {
@@ -23,6 +25,7 @@ class Note {
       'mood': mood,
       'energyLevel': energyLevel,
       'isCatchUp': isCatchUp ? 1 : 0,
+      'tags': tags.join(','),
     };
   }
 
@@ -34,6 +37,9 @@ class Note {
       mood: map['mood'],
       energyLevel: map['energyLevel'],
       isCatchUp: map['isCatchUp'] == 1,
+      tags: map['tags'] != null && map['tags'].toString().isNotEmpty
+          ? map['tags'].toString().split(',')
+          : [],
     );
   }
 }

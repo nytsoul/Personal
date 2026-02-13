@@ -24,6 +24,8 @@ class HomeScreen extends ConsumerStatefulWidget {
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   final TextEditingController _controller = TextEditingController();
+  final TextEditingController _tagController = TextEditingController();
+  List<String> _tags = [];
   String _selectedMood = '😊';
   double _energyLevel = 5.0;
   late String _prompt;
@@ -168,12 +170,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 _isOneLineMode
                     ? (widget.localizedStrings?['one_line_today'] ?? 'One Line Today')
                     : (widget.localizedStrings?['how_was_your_day'] ?? 'How was your day?'),
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+                style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: AppTheme.primaryColor),
               ),
               Switch(
                 value: _isOneLineMode,
                 onChanged: _toggleOneLineMode,
-                activeColor: AppTheme.primaryColor,
+                activeColor: AppTheme.accentColor,
               ),
             ],
           ),
@@ -193,18 +195,76 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               style: const TextStyle(fontSize: 16, height: 1.5),
             ),
           ).animate().fadeIn(duration: 500.ms),
-          const SizedBox(height: 24),
+          const SizedBox(height: 18),
+          // Tag input
+          GlassContainer(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: _tagController,
+                        decoration: const InputDecoration(
+                          hintText: 'Add a tag (e.g. #work, #happy)',
+                          border: InputBorder.none,
+                        ),
+                        onSubmitted: (val) {
+                          if (val.trim().isNotEmpty && !_tags.contains(val.trim())) {
+                            setState(() {
+                              _tags.add(val.trim());
+                              _tagController.clear();
+                            });
+                          }
+                        },
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.add, color: Colors.white70),
+                      onPressed: () {
+                        final val = _tagController.text.trim();
+                        if (val.isNotEmpty && !_tags.contains(val)) {
+                          setState(() {
+                            _tags.add(val);
+                            _tagController.clear();
+                          });
+                        }
+                      },
+                    ),
+                  ],
+                ),
+                if (_tags.isNotEmpty)
+                  Wrap(
+                    spacing: 8,
+                    children: _tags.map((tag) => Chip(
+                      label: Text(tag, style: const TextStyle(color: Colors.white)),
+                      backgroundColor: AppTheme.secondaryColor.withOpacity(0.7),
+                      deleteIcon: const Icon(Icons.close, size: 16, color: Colors.white70),
+                      onDeleted: () {
+                        setState(() {
+                          _tags.remove(tag);
+                        });
+                      },
+                    )).toList(),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
           _buildMoodPicker(),
-          const SizedBox(height: 24),
+          const SizedBox(height: 18),
           _buildEnergySlider(),
-          const SizedBox(height: 32),
+          const SizedBox(height: 28),
           Center(
             child: ElevatedButton(
               onPressed: _saveNote,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppTheme.primaryColor,
+                backgroundColor: AppTheme.accentColor,
                 padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 16),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                elevation: 8,
               ),
               child: const Text('Save Entry', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             ),
@@ -272,13 +332,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         const SizedBox(height: 16),
         Text(
           'Your day is tracked!',
-          style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: AppTheme.primaryColor),
         ),
         const SizedBox(height: 12),
         Text(
           'You\'ve already written your note for today. Great job keeping the habit!',
           textAlign: TextAlign.center,
-          style: TextStyle(color: Colors.white.withOpacity(0.6), fontSize: 16),
+          style: TextStyle(color: Colors.white.withOpacity(0.7), fontSize: 16),
         ),
         const SizedBox(height: 32),
         GlassContainer(
@@ -293,11 +353,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   Text(note.mood, style: const TextStyle(fontSize: 32)),
                   Text(
                     'Energy: ${note.energyLevel.toInt()}/10',
-                    style: TextStyle(color: AppTheme.primaryColor, fontWeight: FontWeight.bold),
+                    style: TextStyle(color: AppTheme.accentColor, fontWeight: FontWeight.bold),
                   ),
                 ],
               ),
               const SizedBox(height: 16),
+              if (note.tags.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8.0),
+                  child: Wrap(
+                    spacing: 8,
+                    children: note.tags.map((tag) => Chip(
+                      label: Text(tag, style: const TextStyle(color: Colors.white)),
+                      backgroundColor: AppTheme.secondaryColor.withOpacity(0.7),
+                    )).toList(),
+                  ),
+                ),
               Text(
                 note.content,
                 style: const TextStyle(fontSize: 16, height: 1.5, fontStyle: FontStyle.italic),
@@ -438,6 +509,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       date: DateTime.now(),
       mood: _selectedMood,
       energyLevel: _energyLevel,
+      tags: List<String>.from(_tags),
     );
 
     await ref.read(databaseProvider).insertNote(note);
@@ -445,6 +517,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     ref.invalidate(streakProvider);
     ref.invalidate(notesProvider);
     ref.invalidate(consistencyProvider);
+
+    setState(() {
+      _controller.clear();
+      _tags.clear();
+      _tagController.clear();
+    });
 
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Note saved successfully! 🔥')),
